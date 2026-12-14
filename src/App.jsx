@@ -58,7 +58,7 @@ const [dark,setDark]=useState(()=>localStorage.getItem("theme")==="dark");
 const [me,setMe]=useState(null);const [presence,setPresence]=useState([]);
 const [checked,setChecked]=useState(()=>{try{return JSON.parse(localStorage.getItem("progress:anon")||"{}");}catch{return{};}});
 const total=guide.groups.reduce((a,g)=>a+g.items.length,0);
-const done=Object.values(checked).filter(Boolean).length;
+const done=guide.groups.reduce((a,g)=>a+g.items.filter(item=>checked[g.title+"::"+item]).length,0);
 const pct=total?Math.round(100*done/total):0;
 const cards=useMemo(()=>splitBody(guide.body),[]);
 const name=me?(me.name||me.login):anonName();
